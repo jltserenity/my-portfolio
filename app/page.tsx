@@ -3,7 +3,7 @@
 import { motion } from "motion/react";
 
 const LINKEDIN_HREF = "https://ph.linkedin.com/in/jonard-tirol";
-const EMAIL_HREF = "mailto:hello@example.com";
+const EMAIL_HREF = "mailto:jonard_tirol@yahoo.com";
 
 
 const container = {
