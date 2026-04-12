@@ -2,10 +2,30 @@
 
 @theme inline {
   --font-sans: var(--font-satoshi);
+  
+  --color-background: #fafaf8;
+  --color-foreground: #1c1917;
+  --color-muted: #1c191780;
+  --color-muted-foreground: #1c191799;
+  --color-border: #1c191714;
+  --color-ring: #1c191733;
+  --color-primary: #1c1917;
+  --color-primary-foreground: #fafaf8;
+  --color-secondary: #edebe8;
+  --color-secondary-foreground: #1c1917;
+  --color-accent: #edebe8;
+  --color-accent-foreground: #1c1917;
+  --color-destructive: #dc2626;
+  --color-destructive-foreground: #fafaf8;
+  
+  --radius-sm: 0.25rem;
+  --radius-md: 0.375rem;
+  --radius-lg: 0.5rem;
+  --radius-xl: 0.75rem;
 }
 
 body {
-  background: #fafaf8;
-  color: #1c1917;
+  background: var(--color-background);
+  color: var(--color-foreground);
   font-family: var(--font-satoshi), sans-serif;
 }
