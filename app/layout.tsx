@@ -14,18 +14,18 @@ const satoshi = localFont({
 export const metadata: Metadata = {
   title: "Jonard Tirol — Senior Product Designer & Builder",
   description:
-    "Senior Product Designer with 10+ years of experience crafting user-centered digital products. Now exploring the intersection of design and building. Based in Manila, Philippines.",
+    "Senior Product Designer with 10+ years of experience, designing tools that make the law feel human. Based in Manila, Philippines.",
   openGraph: {
     title: "Jonard Tirol — Senior Product Designer & Builder",
     description:
-      "Senior Product Designer with 10+ years of experience crafting user-centered digital products. Now exploring the intersection of design and building.",
+      "Senior Product Designer with 10+ years of experience, designing tools that make the law feel human.",
     type: "website",
   },
   twitter: {
     card: "summary",
     title: "Jonard Tirol — Senior Product Designer & Builder",
     description:
-      "Senior Product Designer with 10+ years of experience crafting user-centered digital products. Now exploring the intersection of design and building.",
+      "Senior Product Designer with 10+ years of experience, designing tools that make the law feel human.",
   },
 };
 
