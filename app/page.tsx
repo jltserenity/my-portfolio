@@ -36,18 +36,18 @@ export default function Home() {
       >
         {/* Name + role */}
         <motion.div variants={item} className="flex flex-col gap-1">
-          <h1 className="text-base font-medium text-[#1c1917]">Jonard Tirol</h1>
-          <p className="text-[15px] text-[#1c1917]/50">Senior Product Designer & Builder</p>
+          <h1 className="text-[17px] sm:text-base font-medium text-[#1c1917]">Jonard Tirol</h1>
+          <p className="text-[16px] sm:text-[15px] text-[#1c1917]/50">Senior Product Designer & Builder</p>
         </motion.div>
 
         {/* Story */}
         <motion.div variants={item} className="flex flex-col gap-4 max-w-lg">
-          <p className="text-[15px] leading-relaxed text-[#1c1917]/60">
+          <p className="text-[16px] sm:text-[15px] leading-relaxed text-[#1c1917]/60">
             I've spent the last decade or so on the design side of digital products, thinking
             about how things feel, how people move through them, and what makes something
             worth using in the first place.
           </p>
-          <p className="text-[15px] leading-relaxed text-[#1c1917]/60">
+          <p className="text-[16px] sm:text-[15px] leading-relaxed text-[#1c1917]/60">
             These days I'm at <a href="https://lawadvisor.ventures/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#1c1917]/20 hover:decoration-[#1c1917]/50 transition-colors">LawAdvisor Ventures</a>, designing tools that make the law feel human.
           </p>
         </motion.div>
@@ -58,14 +58,14 @@ export default function Home() {
             href={LINKEDIN_HREF}
             target="_blank"
             rel="noopener noreferrer"
-            className="-mx-2 rounded-md px-2 py-1 text-[15px] text-[#1c1917]/50 transition-colors hover:bg-[#edebe8] hover:text-[#1c1917]"
+            className="-mx-2 rounded-md px-2 py-1 text-[16px] sm:text-[15px] text-[#1c1917]/50 transition-colors hover:bg-[#edebe8] hover:text-[#1c1917]"
           >
             LinkedIn
           </a>
-          <span className="text-[15px] text-[#1c1917]/20">·</span>
+          <span className="text-[16px] sm:text-[15px] text-[#1c1917]/20">·</span>
           <a
             href={EMAIL_HREF}
-            className="-mx-2 rounded-md px-2 py-1 text-[15px] text-[#1c1917]/50 transition-colors hover:bg-[#edebe8] hover:text-[#1c1917]"
+            className="-mx-2 rounded-md px-2 py-1 text-[16px] sm:text-[15px] text-[#1c1917]/50 transition-colors hover:bg-[#edebe8] hover:text-[#1c1917]"
           >
             Email
           </a>
