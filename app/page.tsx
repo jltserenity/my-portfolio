@@ -1,29 +1,76 @@
-const NAME = "Your Name";
-const BIO =
-  "Designer and developer building thoughtful digital products.";
-const CTA_LABEL = "Get in touch";
-const CTA_HREF = "mailto:hello@example.com";
+"use client";
+
+import { motion } from "motion/react";
+
+const LINKEDIN_HREF = "https://ph.linkedin.com/in/jonard-tirol";
+const EMAIL_HREF = "mailto:hello@example.com";
+
+
+const container = {
+  hidden: {},
+  show: {
+    transition: {
+      staggerChildren: 0.1,
+      delayChildren: 0.1,
+    },
+  },
+};
+
+const item = {
+  hidden: { opacity: 0, y: 6 },
+  show: {
+    opacity: 1,
+    y: 0,
+    transition: { duration: 0.5, ease: [0.25, 0.1, 0.25, 1] as const },
+  },
+};
 
 export default function Home() {
   return (
-    <section
-      className="flex min-h-screen w-full flex-col items-center justify-center bg-[#0c0c0c] px-6 py-24 font-sans"
-      aria-label="Introduction"
-    >
-      <div className="mx-auto flex w-full max-w-2xl flex-col items-center text-center">
-        <h1 className="text-4xl font-medium tracking-tight text-[#eceae6] sm:text-5xl md:text-6xl">
-          {NAME}
-        </h1>
-        <p className="mt-6 max-w-lg text-lg leading-relaxed text-[#b8b5ad] sm:text-xl">
-          {BIO}
-        </p>
-        <a
-          href={CTA_HREF}
-          className="mt-10 inline-flex h-12 items-center justify-center rounded-full border border-[#eceae6]/20 bg-transparent px-8 text-sm font-medium tracking-wide text-[#eceae6] transition-colors hover:border-[#eceae6]/40 hover:bg-[#eceae6]/5"
-        >
-          {CTA_LABEL}
-        </a>
-      </div>
-    </section>
+    <main className="flex min-h-screen w-full items-start justify-center bg-[#fafaf8] px-6 py-16 sm:py-32">
+      <motion.div
+        className="flex w-full max-w-[692px] flex-col gap-10"
+        variants={container}
+        initial="hidden"
+        animate="show"
+      >
+        {/* Name + role */}
+        <motion.div variants={item} className="flex flex-col gap-1">
+          <h1 className="text-base font-medium text-[#1c1917]">Jonard Tirol</h1>
+          <p className="text-[15px] text-[#1c1917]/50">Senior Product Designer & Builder</p>
+        </motion.div>
+
+        {/* Story */}
+        <motion.div variants={item} className="flex flex-col gap-4 max-w-lg">
+          <p className="text-[15px] leading-relaxed text-[#1c1917]/60">
+            I've spent the last decade or so on the design side of digital products, thinking
+            about how things feel, how people move through them, and what makes something
+            worth using in the first place.
+          </p>
+          <p className="text-[15px] leading-relaxed text-[#1c1917]/60">
+            These days I'm at <a href="https://lawadvisor.ventures/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#1c1917]/20 hover:decoration-[#1c1917]/50 transition-colors">LawAdvisor Ventures</a>, designing tools that make the law feel human.
+          </p>
+        </motion.div>
+
+        {/* Links */}
+        <motion.div variants={item} className="flex items-center gap-1">
+          <a
+            href={LINKEDIN_HREF}
+            target="_blank"
+            rel="noopener noreferrer"
+            className="-mx-2 rounded-md px-2 py-1 text-[15px] text-[#1c1917]/50 transition-colors hover:bg-[#edebe8] hover:text-[#1c1917]"
+          >
+            LinkedIn
+          </a>
+          <span className="text-[15px] text-[#1c1917]/20">·</span>
+          <a
+            href={EMAIL_HREF}
+            className="-mx-2 rounded-md px-2 py-1 text-[15px] text-[#1c1917]/50 transition-colors hover:bg-[#edebe8] hover:text-[#1c1917]"
+          >
+            Email
+          </a>
+        </motion.div>
+      </motion.div>
+    </main>
   );
 }
