@@ -22,10 +22,66 @@
   --radius-md: 0.375rem;
   --radius-lg: 0.5rem;
   --radius-xl: 0.75rem;
+
+  /* ── Broking design system ─────────────────────────────
+     Dark product theme used by brokers & underwriters.
+     Scoped to the .broking wrapper; utilities are prefixed
+     `bro-` so they never collide with the light portfolio. */
+  --color-bro-bg: #0b0f14;          /* app canvas            */
+  --color-bro-surface: #12181f;     /* panels / cards        */
+  --color-bro-surface-2: #171f28;   /* nested / hover rows   */
+  --color-bro-elevated: #1e2833;    /* menus, inputs, chips  */
+  --color-bro-border: #212b36;      /* hairline separators   */
+  --color-bro-border-strong: #2c3845;
+
+  --color-bro-fg: #e6edf3;          /* primary values / white*/
+  --color-bro-muted: #8b98a5;       /* field labels          */
+  --color-bro-subtle: #5b6773;      /* de-emphasised / empty */
+
+  --color-bro-accent: #3ecf8e;      /* brand green           */
+  --color-bro-accent-hover: #35b87d;
+  --color-bro-accent-fg: #05120b;   /* text on green fills   */
+  --color-bro-accent-soft: #3ecf8e1f;
+
+  --color-bro-magenta: #ec4899;     /* kanban / status       */
+  --color-bro-purple: #a855f7;
+  --color-bro-danger: #f87171;
+  --color-bro-warning: #fbbf24;
 }
 
 body {
   background: var(--color-background);
   color: var(--color-foreground);
   font-family: var(--font-satoshi), sans-serif;
+}
+
+/* Broking theme scope: apply on the route wrapper to switch the
+   whole subtree to the dark product surface + product-neutral sans. */
+.broking {
+  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
+    Helvetica, Arial, sans-serif;
+  background-color: var(--color-bro-bg);
+  color: var(--color-bro-fg);
+  font-family: var(--font-sans);
+  font-feature-settings: "cv11", "ss01";
+  -webkit-font-smoothing: antialiased;
+}
+
+.broking ::selection {
+  background: var(--color-bro-accent-soft);
+}
+
+/* Thin, dark scrollbars so the product chrome stays quiet. */
+.broking *::-webkit-scrollbar {
+  width: 10px;
+  height: 10px;
+}
+.broking *::-webkit-scrollbar-thumb {
+  background: var(--color-bro-border-strong);
+  border-radius: 9999px;
+  border: 3px solid transparent;
+  background-clip: content-box;
+}
+.broking *::-webkit-scrollbar-track {
+  background: transparent;
 }
