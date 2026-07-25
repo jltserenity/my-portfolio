@@ -28,7 +28,7 @@ export function Panel({
   return (
     <section
       className={cn(
-        "rounded-lg border border-bro-border bg-bro-surface",
+        "rounded-none border border-bro-border bg-bro-surface",
         className
       )}
       {...props}
@@ -52,7 +52,7 @@ export function PanelMore({ href = "#" }: { href?: string }) {
   return (
     <a
       href={href}
-      className="rounded text-[13px] font-medium text-bro-accent transition-colors hover:text-bro-accent-hover"
+      className="rounded-none text-[13px] font-medium text-bro-accent transition-colors hover:text-bro-accent-hover"
     >
       More
     </a>

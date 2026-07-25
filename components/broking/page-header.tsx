@@ -46,7 +46,7 @@ export function PageHeader({
         <a
           href={closeHref}
           aria-label="Close"
-          className="absolute right-4 top-0 grid size-9 place-items-center rounded-md text-bro-muted transition-colors hover:bg-bro-surface-2 hover:text-bro-fg sm:right-8"
+          className="absolute right-4 top-0 grid size-9 place-items-center rounded-none text-bro-muted transition-colors hover:bg-bro-surface-2 hover:text-bro-fg sm:right-8"
         >
           <CloseIcon size={20} />
         </a>

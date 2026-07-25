@@ -24,29 +24,54 @@
   --radius-xl: 0.75rem;
 
   /* ── Broking design system ─────────────────────────────
-     Dark product theme used by brokers & underwriters.
-     Scoped to the .broking wrapper; utilities are prefixed
-     `bro-` so they never collide with the light portfolio. */
-  --color-bro-bg: #0b0f14;          /* app canvas            */
-  --color-bro-surface: #12181f;     /* panels / cards        */
-  --color-bro-surface-2: #171f28;   /* nested / hover rows   */
-  --color-bro-elevated: #1e2833;    /* menus, inputs, chips  */
-  --color-bro-border: #212b36;      /* hairline separators   */
-  --color-bro-border-strong: #2c3845;
+     Dark product theme for brokers & underwriters, built on the
+     original Sequel Origin style guide. Two brand ramps (dark green
+     and green) keyed by the guide's 0–100 weight steps, plus reserved
+     status colors. Scoped to `.broking`; utilities are prefixed `bro-`
+     so they never collide with the light portfolio.
 
-  --color-bro-fg: #e6edf3;          /* primary values / white*/
-  --color-bro-muted: #8b98a5;       /* field labels          */
-  --color-bro-subtle: #5b6773;      /* de-emphasised / empty */
+     Guide: dark green ≈60% of a page, green ≈30%, grey ≈10%. */
 
-  --color-bro-accent: #3ecf8e;      /* brand green           */
-  --color-bro-accent-hover: #35b87d;
-  --color-bro-accent-fg: #05120b;   /* text on green fills   */
-  --color-bro-accent-soft: #3ecf8e1f;
+  /* Dark green ramp — 0 (lightest) → 100 (darkest) */
+  --color-bro-dark-0: #636b70;
+  --color-bro-dark-15: #4c555b;
+  --color-bro-dark-30: #364047;
+  --color-bro-dark-50: #202b33; /* primary brand dark green */
+  --color-bro-dark-70: #1b242b;
+  --color-bro-dark-85: #161e23;
+  --color-bro-dark-100: #0f1519;
 
-  --color-bro-magenta: #ec4899;     /* kanban / status       */
-  --color-bro-purple: #a855f7;
-  --color-bro-danger: #f87171;
-  --color-bro-warning: #fbbf24;
+  /* Green ramp — 0 (lightest) → 100 (darkest) */
+  --color-bro-green-0: #bdff7b;
+  --color-bro-green-15: #baf1a9;
+  --color-bro-green-30: #7cd088;
+  --color-bro-green-50: #57bc74; /* primary brand green */
+  --color-bro-green-70: #4a9f62;
+  --color-bro-green-85: #347045;
+  --color-bro-green-100: #224b2e;
+
+  /* Semantic aliases */
+  --color-bro-bg: #202b33;          /* app canvas             */
+  --color-bro-surface: #1b242b;     /* panels / cards         */
+  --color-bro-surface-2: #364047;   /* nested / hover rows    */
+  --color-bro-elevated: #364047;    /* inputs, menus, chips   */
+  --color-bro-border: #2b3841;      /* hairline separators    */
+  --color-bro-border-strong: #4c555b;
+
+  --color-bro-fg: #ffffff;          /* primary values         */
+  --color-bro-muted: #a9b2b8;       /* field labels           */
+  --color-bro-subtle: #636b70;      /* de-emphasised / empty  */
+
+  --color-bro-accent: #57bc74;      /* brand green            */
+  --color-bro-accent-hover: #7cd088;/* guide: hover lightens  */
+  --color-bro-accent-active: #347045;/* guide: pressed darkens */
+  --color-bro-accent-fg: #ffffff;   /* text on green fills    */
+  --color-bro-accent-soft: #57bc7424;
+
+  /* Secondary UI colors — reserved for status & certain buttons */
+  --color-bro-danger: #ec4848;
+  --color-bro-info: #229ae3;
+  --color-bro-warning: #ffc000;
 }
 
 body {
@@ -58,8 +83,9 @@ body {
 /* Broking theme scope: apply on the route wrapper to switch the
    whole subtree to the dark product surface + product-neutral sans. */
 .broking {
-  --font-sans: ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto,
-    Helvetica, Arial, sans-serif;
+  /* Origin's primary font is Roboto; system stack is the fallback. */
+  --font-sans: var(--font-roboto), ui-sans-serif, system-ui, -apple-system,
+    "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
   background-color: var(--color-bro-bg);
   color: var(--color-bro-fg);
   font-family: var(--font-sans);

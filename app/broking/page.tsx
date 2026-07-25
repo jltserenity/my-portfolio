@@ -40,15 +40,33 @@ const screens = [
   },
 ];
 
-const swatches = [
-  { name: "Canvas", var: "--color-bro-bg" },
-  { name: "Surface", var: "--color-bro-surface" },
-  { name: "Elevated", var: "--color-bro-elevated" },
-  { name: "Border", var: "--color-bro-border-strong" },
-  { name: "Accent", var: "--color-bro-accent" },
-  { name: "Foreground", var: "--color-bro-fg" },
-  { name: "Muted", var: "--color-bro-muted" },
-  { name: "Magenta", var: "--color-bro-magenta" },
+/** The two brand ramps from the Origin style guide, keyed by weight step. */
+const darkRamp = [
+  { step: "0", hex: "#636B70" },
+  { step: "15", hex: "#4C555B" },
+  { step: "30", hex: "#364047" },
+  { step: "50", hex: "#202B33" },
+  { step: "70", hex: "#1B242B" },
+  { step: "85", hex: "#161E23" },
+  { step: "100", hex: "#0F1519" },
+];
+
+const greenRamp = [
+  { step: "0", hex: "#BDFF7B" },
+  { step: "15", hex: "#BAF1A9" },
+  { step: "30", hex: "#7CD088" },
+  { step: "50", hex: "#57BC74" },
+  { step: "70", hex: "#4A9F62" },
+  { step: "85", hex: "#347045" },
+  { step: "100", hex: "#224B2E" },
+];
+
+/** Reserved for status notification and certain buttons. */
+const statusRamp = [
+  { name: "Error", hex: "#EC4848" },
+  { name: "Info", hex: "#229AE3" },
+  { name: "Warning", hex: "#FFC000" },
+  { name: "White", hex: "#FFFFFF" },
 ];
 
 export default function BrokingIndexPage() {
@@ -69,7 +87,7 @@ export default function BrokingIndexPage() {
 
         <div className="mt-8 flex flex-col gap-4">
           <div className="flex items-center gap-3">
-            <span className="grid size-9 place-items-center rounded-lg bg-bro-accent text-bro-accent-fg">
+            <span className="grid size-9 place-items-center rounded-none bg-bro-accent text-bro-accent-fg">
               <BrokingMark />
             </span>
             <span className="text-sm font-medium uppercase tracking-[0.16em] text-bro-muted">
@@ -105,21 +123,42 @@ export default function BrokingIndexPage() {
             Foundations
           </h2>
           <div className="mt-4 grid grid-cols-1 gap-4 lg:grid-cols-3">
-            <Panel title="Palette" action={<span className="text-[13px] text-bro-subtle">8 tokens</span>}>
-              <div className="grid grid-cols-4 gap-3">
-                {swatches.map((c) => (
-                  <div key={c.name} className="flex flex-col gap-1.5">
-                    <span
-                      className="h-10 w-full rounded-md border border-bro-border"
-                      style={{ backgroundColor: `var(${c.var})` }}
-                    />
-                    <span className="text-[11px] text-bro-muted">{c.name}</span>
+            <Panel
+              title="Dark Green"
+              action={<span className="text-[13px] text-bro-subtle">#202B33 · 60%</span>}
+            >
+              <Ramp swatches={darkRamp} />
+            </Panel>
+
+            <Panel
+              title="Green"
+              action={<span className="text-[13px] text-bro-subtle">#57BC74 · 30%</span>}
+            >
+              <Ramp swatches={greenRamp} />
+            </Panel>
+
+            <Panel
+              title="Secondary"
+              action={<span className="text-[13px] text-bro-subtle">Status only</span>}
+            >
+              <div className="flex flex-col">
+                {statusRamp.map((c) => (
+                  <div
+                    key={c.name}
+                    className="flex items-center justify-between px-3 py-2.5 text-[12px]"
+                    style={{
+                      backgroundColor: c.hex,
+                      color: c.hex === "#FFC000" || c.hex === "#FFFFFF" ? "#202B33" : "#FFFFFF",
+                    }}
+                  >
+                    <span>{c.name}</span>
+                    <span className="font-medium tabular-nums">{c.hex}</span>
                   </div>
                 ))}
               </div>
             </Panel>
 
-            <Panel title="Controls" action={<span className="text-[13px] text-bro-subtle">Buttons</span>}>
+            <Panel title="Buttons" action={<span className="text-[13px] text-bro-subtle">Primary</span>}>
               <div className="flex flex-col gap-3">
                 <div className="flex flex-wrap items-center gap-2">
                   <BroButton variant="primary" dropdown>
@@ -130,11 +169,14 @@ export default function BrokingIndexPage() {
                   </BroButton>
                 </div>
                 <div className="flex flex-wrap items-center gap-2">
-                  <BroButton variant="subtle" size="sm">
-                    Save
+                  <BroButton variant="primary" size="sm">
+                    Button
                   </BroButton>
-                  <BroButton variant="ghost" size="sm">
-                    Cancel
+                  <BroButton variant="outline" size="sm">
+                    Button
+                  </BroButton>
+                  <BroButton variant="primary" size="sm" disabled>
+                    Button
                   </BroButton>
                 </div>
               </div>
@@ -146,17 +188,63 @@ export default function BrokingIndexPage() {
                   <Badge variant="tag">Slip</Badge>
                   <Badge variant="tag">Lloyds</Badge>
                   <Badge variant="accent">50 %</Badge>
-                  <Badge variant="magenta">Referred</Badge>
-                  <Badge variant="purple">Draft</Badge>
+                  <Badge variant="danger">Error</Badge>
+                  <Badge variant="info">Referred</Badge>
+                  <Badge variant="warning">Pending</Badge>
                 </div>
                 <MainMarker />
                 <ProgressBar value={42} />
+              </div>
+            </Panel>
+
+            <Panel title="Typeface" action={<span className="text-[13px] text-bro-subtle">Roboto</span>}>
+              <div className="flex flex-col gap-3">
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-2xl font-light tracking-[0.3px]">Heading 1</span>
+                  <span className="text-[11px] text-bro-subtle">Light 24</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-[17px] font-light tracking-[0.8px]">Heading 2</span>
+                  <span className="text-[11px] text-bro-subtle">Light 17</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-sm tracking-[0.2px]">Body &amp; UI text</span>
+                  <span className="text-[11px] text-bro-subtle">Regular 14</span>
+                </div>
+                <div className="flex items-baseline justify-between gap-3">
+                  <span className="text-xs font-medium uppercase tracking-[1px]">
+                    Button text
+                  </span>
+                  <span className="text-[11px] text-bro-subtle">Medium 12</span>
+                </div>
               </div>
             </Panel>
           </div>
         </section>
       </main>
     </>
+  );
+}
+
+/** A stacked brand ramp, labelled with its weight step and hex. */
+function Ramp({ swatches }: { swatches: { step: string; hex: string }[] }) {
+  return (
+    <div className="flex flex-col">
+      {swatches.map((c) => {
+        // Light steps need dark text to stay legible.
+        const light = ["0", "15", "30"].includes(c.step);
+        return (
+          <div
+            key={c.step}
+            className="flex items-center justify-between px-3 py-2 text-[12px]"
+            style={{ backgroundColor: c.hex, color: light ? "#202B33" : "#FFFFFF" }}
+          >
+            <span className="tabular-nums opacity-80">{c.step}</span>
+            <span className="font-medium tabular-nums">{c.hex}</span>
+          </div>
+        );
+      })}
+    </div>
   );
 }
 
@@ -172,7 +260,7 @@ function ScreenCard({
   ready: boolean;
 }) {
   const content = (
-    <div className="group flex h-full flex-col gap-3 rounded-lg border border-bro-border bg-bro-surface p-5 transition-colors hover:border-bro-border-strong">
+    <div className="group flex h-full flex-col gap-3 rounded-none border border-bro-border bg-bro-surface p-5 transition-colors hover:border-bro-border-strong">
       <div className="flex items-center justify-between gap-3">
         <span className="text-[15px] font-semibold text-bro-fg">{name}</span>
         {ready ? (
@@ -192,7 +280,7 @@ function ScreenCard({
 
   if (!ready) return <div className="opacity-70">{content}</div>;
   return (
-    <Link href={href} className="rounded-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-bro-accent/60">
+    <Link href={href} className="rounded-none focus:outline-none focus-visible:ring-2 focus-visible:ring-bro-accent/60">
       {content}
     </Link>
   );

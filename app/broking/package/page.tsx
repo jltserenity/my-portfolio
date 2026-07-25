@@ -41,7 +41,7 @@ export default function PackageSummaryPage() {
                 <button
                   type="button"
                   aria-label="Add to favourites"
-                  className="grid size-6 place-items-center rounded text-bro-subtle transition-colors hover:text-bro-warning"
+                  className="grid size-6 place-items-center rounded-none text-bro-subtle transition-colors hover:text-bro-warning"
                 >
                   <StarIcon size={16} />
                 </button>

@@ -20,7 +20,7 @@ export function TopBar({ className }: { className?: string }) {
       <button
         type="button"
         aria-label="Open menu"
-        className="grid size-9 place-items-center rounded-md text-bro-muted transition-colors hover:bg-bro-surface-2 hover:text-bro-fg"
+        className="grid size-9 place-items-center rounded-none text-bro-muted transition-colors hover:bg-bro-surface-2 hover:text-bro-fg"
       >
         <MenuIcon size={20} />
       </button>
@@ -34,20 +34,20 @@ export function TopBar({ className }: { className?: string }) {
           <input
             type="search"
             placeholder="Search"
-            className="h-9 w-44 rounded-md border border-bro-border bg-bro-surface/70 pl-9 pr-3 text-sm text-bro-fg placeholder:text-bro-subtle focus:border-bro-accent/50 focus:outline-none focus:ring-1 focus:ring-bro-accent/40 md:w-64"
+            className="h-9 w-44 rounded-none border border-bro-border bg-bro-surface/70 pl-9 pr-3 text-sm text-bro-fg placeholder:text-bro-subtle focus:border-bro-accent/50 focus:outline-none focus:ring-1 focus:ring-bro-accent/40 md:w-64"
           />
         </label>
         <button
           type="button"
           aria-label="Notifications"
-          className="grid size-9 place-items-center rounded-md text-bro-muted transition-colors hover:bg-bro-surface-2 hover:text-bro-fg"
+          className="grid size-9 place-items-center rounded-none text-bro-muted transition-colors hover:bg-bro-surface-2 hover:text-bro-fg"
         >
           <BellIcon size={19} />
         </button>
         <button
           type="button"
           aria-label="Help"
-          className="grid size-9 place-items-center rounded-md text-bro-muted transition-colors hover:bg-bro-surface-2 hover:text-bro-fg"
+          className="grid size-9 place-items-center rounded-none text-bro-muted transition-colors hover:bg-bro-surface-2 hover:text-bro-fg"
         >
           <HelpIcon size={19} />
         </button>

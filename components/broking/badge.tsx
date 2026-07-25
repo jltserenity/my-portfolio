@@ -3,16 +3,18 @@ import { cva, type VariantProps } from "class-variance-authority";
 import { cn } from "@/lib/utils";
 
 const badge = cva(
-  "inline-flex items-center gap-1.5 rounded font-medium leading-none whitespace-nowrap",
+  "inline-flex items-center gap-1.5 rounded-none font-medium leading-none whitespace-nowrap",
   {
     variants: {
       variant: {
         /** Neutral tag chip — e.g. "Slip", "Lloyds". */
-        tag: "bg-bro-elevated text-bro-muted",
+        tag: "bg-bro-elevated text-bro-fg",
         /** Filled accent — e.g. percentage / status. */
         accent: "bg-bro-accent-soft text-bro-accent",
-        magenta: "bg-bro-magenta/15 text-bro-magenta",
-        purple: "bg-bro-purple/15 text-bro-purple",
+        /** Secondary UI colors, reserved for status per the guide. */
+        danger: "bg-bro-danger/20 text-bro-danger",
+        info: "bg-bro-info/20 text-bro-info",
+        warning: "bg-bro-warning/20 text-bro-warning",
         outline: "border border-bro-border-strong text-bro-muted",
       },
       size: {

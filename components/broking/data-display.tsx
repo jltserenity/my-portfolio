@@ -59,13 +59,13 @@ export function ProgressBar({
   const pct = Math.min(100, Math.max(0, value));
   return (
     <div
-      className={cn("h-1 w-full overflow-hidden rounded-full bg-bro-elevated", className)}
+      className={cn("h-1 w-full overflow-hidden rounded-none bg-bro-elevated", className)}
       role="progressbar"
       aria-valuenow={pct}
       aria-valuemin={0}
       aria-valuemax={100}
     >
-      <div className="h-full rounded-full bg-bro-accent" style={{ width: `${pct}%` }} />
+      <div className="h-full rounded-none bg-bro-accent" style={{ width: `${pct}%` }} />
     </div>
   );
 }

@@ -1,4 +1,14 @@
 import type { Metadata } from "next";
+import { Roboto } from "next/font/google";
+
+/** Origin's primary font. Weights map to the guide's hierarchy:
+ *  300 Light (headings), 400 Regular (body/UI), 500 Medium (emphasis, buttons). */
+const roboto = Roboto({
+  subsets: ["latin"],
+  weight: ["300", "400", "500", "700"],
+  variable: "--font-roboto",
+  display: "swap",
+});
 
 export const metadata: Metadata = {
   title: "Broking — Design System | Jonard Tirol",
@@ -16,5 +26,5 @@ export default function BrokingLayout({
 }: {
   children: React.ReactNode;
 }) {
-  return <div className="broking min-h-screen">{children}</div>;
+  return <div className={`broking ${roboto.variable} min-h-screen`}>{children}</div>;
 }
