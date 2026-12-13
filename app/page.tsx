@@ -43,12 +43,12 @@ export default function Home() {
         {/* Story */}
         <motion.div variants={item} className="flex flex-col gap-4 max-w-lg">
           <p className="text-[16px] sm:text-[15px] leading-relaxed text-[#1c1917]/60">
-            I've spent the last decade or so on the design side of digital products, thinking
+            I&apos;ve spent the last decade or so on the design side of digital products, thinking
             about how things feel, how people move through them, and what makes something
             worth using in the first place.
           </p>
           <p className="text-[16px] sm:text-[15px] leading-relaxed text-[#1c1917]/60">
-            These days I'm at <a href="https://lawadvisor.ventures/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#1c1917]/20 hover:decoration-[#1c1917]/50 transition-colors">LawAdvisor Ventures</a>, designing tools that make the law feel human.
+            These days I&apos;m at <a href="https://lawadvisor.ventures/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-[#1c1917]/20 hover:decoration-[#1c1917]/50 transition-colors">LawAdvisor Ventures</a>, designing tools that make the law feel human.
           </p>
         </motion.div>
 
