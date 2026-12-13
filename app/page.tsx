@@ -1,6 +1,5 @@
 "use client";
 
-import Link from "next/link";
 import { motion } from "motion/react";
 
 const LINKEDIN_HREF = "https://ph.linkedin.com/in/jonard-tirol";
@@ -50,9 +49,6 @@ export default function Home() {
           </p>
           <p className="text-[16px] sm:text-[15px] leading-relaxed text-foreground/60">
             These days I&apos;m at <a href="https://lawadvisor.ventures/" target="_blank" rel="noopener noreferrer" className="underline underline-offset-2 decoration-foreground/20 hover:decoration-foreground/50 transition-colors">LawAdvisor Ventures</a>, designing tools that make the law feel human.
-          </p>
-          <p className="text-[16px] sm:text-[15px] leading-relaxed text-foreground/60">
-            Here&apos;s <Link href="/2026" className="underline underline-offset-2 decoration-foreground/20 hover:decoration-foreground/50 transition-colors">what I worked on in 2026</Link>.
           </p>
         </motion.div>
 
